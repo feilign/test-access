@@ -16,13 +16,18 @@ public class OrderService {
         if (amount == null || amount.signum() <= 0) {
             throw new IllegalArgumentException("amount must be positive");
         }
-        Order order = new Order(orderId, amount);
-        orders.put(orderId, order);
+        String normalizedOrderId = orderId.trim();
+        Order order = new Order(normalizedOrderId, amount);
+        orders.put(normalizedOrderId, order);
         return order;
     }
 
     public Order get(String orderId) {
-        Order order = orders.get(orderId);
+        if (orderId == null) {
+            throw new IllegalArgumentException("order not found: null");
+        }
+        String normalizedOrderId = orderId.trim();
+        Order order = orders.get(normalizedOrderId);
         if (order == null) {
             throw new IllegalArgumentException("order not found: " + orderId);
         }
