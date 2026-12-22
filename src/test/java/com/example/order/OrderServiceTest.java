@@ -25,4 +25,21 @@ class OrderServiceTest {
         assertThrows(IllegalArgumentException.class, () -> service.create("", new BigDecimal("1.00")));
         assertThrows(IllegalArgumentException.class, () -> service.create("O-2", BigDecimal.ZERO));
     }
+
+    @Test
+    void createRejectsAmountExceedingUpperLimit() {
+        OrderService service = new OrderService();
+        assertThrows(IllegalArgumentException.class,
+                () -> service.create("O-3", new BigDecimal("100000.01")));
+        assertThrows(IllegalArgumentException.class,
+                () -> service.create("O-4", new BigDecimal("100001")));
+    }
+
+    @Test
+    void createAcceptsAmountAtUpperLimit() {
+        OrderService service = new OrderService();
+        Order order = service.create("O-5", new BigDecimal("100000"));
+        assertEquals(new BigDecimal("100000"), order.getAmount());
+        assertEquals(OrderStatus.CREATED, order.getStatus());
+    }
 }
