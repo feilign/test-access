@@ -10,14 +10,18 @@ public class OrderService {
     private final Map<String, Order> orders = new ConcurrentHashMap<>();
 
     public Order create(String orderId, BigDecimal amount) {
-        if (orderId == null || orderId.isBlank()) {
+        if (orderId == null) {
+            throw new IllegalArgumentException("orderId is required");
+        }
+        String normalizedOrderId = orderId.trim();
+        if (normalizedOrderId.isEmpty()) {
             throw new IllegalArgumentException("orderId is required");
         }
         if (amount == null || amount.signum() <= 0) {
             throw new IllegalArgumentException("amount must be positive");
         }
-        Order order = new Order(orderId, amount);
-        orders.put(orderId, order);
+        Order order = new Order(normalizedOrderId, amount);
+        orders.put(normalizedOrderId, order);
         return order;
     }
 
