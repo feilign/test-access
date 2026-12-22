@@ -17,7 +17,10 @@ public class OrderService {
             throw new IllegalArgumentException("amount must be positive");
         }
         Order order = new Order(orderId, amount);
-        orders.put(orderId, order);
+        Order existing = orders.putIfAbsent(orderId, order);
+        if (existing != null) {
+            throw new IllegalStateException("order already exists: " + orderId);
+        }
         return order;
     }
 
