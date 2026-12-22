@@ -20,9 +20,18 @@ class OrderServiceTest {
     }
 
     @Test
+    void createTrimsOrderIdWhitespace() {
+        OrderService service = new OrderService();
+        Order order = service.create("  O-9  ", new BigDecimal("1.00"));
+        assertEquals("O-9", order.getOrderId());
+        assertEquals("O-9", service.get("O-9").getOrderId());
+    }
+
+    @Test
     void createRejectsInvalidArguments() {
         OrderService service = new OrderService();
         assertThrows(IllegalArgumentException.class, () -> service.create("", new BigDecimal("1.00")));
+        assertThrows(IllegalArgumentException.class, () -> service.create("   ", new BigDecimal("1.00")));
         assertThrows(IllegalArgumentException.class, () -> service.create("O-2", BigDecimal.ZERO));
     }
 }
