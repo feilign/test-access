@@ -1,6 +1,7 @@
 package com.example.order;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -16,7 +17,8 @@ public class OrderService {
         if (amount == null || amount.signum() <= 0) {
             throw new IllegalArgumentException("amount must be positive");
         }
-        Order order = new Order(orderId, amount);
+        BigDecimal normalizedAmount = amount.setScale(2, RoundingMode.HALF_UP);
+        Order order = new Order(orderId, normalizedAmount);
         orders.put(orderId, order);
         return order;
     }
